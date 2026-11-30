@@ -1,7 +1,9 @@
-import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
+import { map } from 'rxjs';
 import { Conference } from '../../models/conferences';
-import { DetailsConference } from '../details-conference';
+import { ConferenceParticipant, DetailsConference } from '../details-conference';
 
 @Component({
   selector: 'app-detail-conference',
@@ -10,27 +12,36 @@ import { DetailsConference } from '../details-conference';
   styleUrl: './detail-conference.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class DetailConference implements OnInit {
-  conference: Conference | undefined;
+export class DetailConference {
+  private readonly detailsService = inject(DetailsConference);
+  private readonly currentRoute = inject(ActivatedRoute);
 
-  constructor(
-    private detailsService: DetailsConference,
-    private currentRoute: ActivatedRoute,
-  ) {}
+  readonly reservationsVisible = signal(false);
 
-  ngOnInit(): void {
-    const idRecherche = this.currentRoute.snapshot.paramMap.get('id');
-    console.log('ID cherché :', idRecherche);
+  readonly conference = toSignal(
+    this.currentRoute.paramMap.pipe(
+      map((params) => {
+        const id = Number(params.get('id'));
+        const conference = Number.isFinite(id)
+          ? this.detailsService.getById(id)
+          : undefined;
 
-    this.conference = this.detailsService.getById(Number(idRecherche));
-    console.log(this.conference);
+        this.reservationsVisible.set(false);
+        return conference;
+      }),
+    ),
+    { initialValue: undefined },
+  );
+
+  getAvailablePlaces(conference: Conference): number {
+    return this.detailsService.getAvailablePlaces(conference);
   }
 
-  getAvailablePlaces(): number {
-    if (!this.conference) {
-      return 0;
-    }
+  getParticipants(conference: Conference): ConferenceParticipant[] {
+    return this.detailsService.getParticipants(conference);
+  }
 
-    return this.detailsService.getAvailablePlaces(this.conference);
+  toggleReservations(): void {
+    this.reservationsVisible.update((visible) => !visible);
   }
 }

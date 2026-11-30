@@ -1,3 +1,68 @@
-<div style="margin: 20px;">
-  <input type="text" placeholder="Rechercher une conférence..." style="padding: 8px; width: 100%;">
-</div>
+<main class="friends-page">
+  <header class="friends-header">
+    <div>
+      <p class="eyebrow">RÉSEAU</p>
+      <h1>Mes amis</h1>
+    </div>
+    <span class="friends-count">{{ filteredFriends().length }} résultat(s)</span>
+  </header>
+
+  <div class="friends-toolbar">
+    <label class="search-field">
+      <span class="sr-only">Rechercher un ami</span>
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20">
+        <path d="m21 21-4.35-4.35m1.35-5.65a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+      </svg>
+      <input
+        type="search"
+        [ngModel]="searchTerm()"
+        (ngModelChange)="searchTerm.set($event)"
+        placeholder="Rechercher par nom, rôle ou ville..."
+      />
+    </label>
+
+    <div class="filters" aria-label="Filtrer les amis">
+      <button type="button" [class.active]="filter() === 'all'" (click)="setFilter('all')">
+        Tous
+      </button>
+      <button type="button" [class.active]="filter() === 'online'" (click)="setFilter('online')">
+        En ligne
+      </button>
+      <button type="button" [class.active]="filter() === 'friends'" (click)="setFilter('friends')">
+        Mes amis
+      </button>
+    </div>
+  </div>
+
+  <section class="friends-grid" aria-label="Liste des amis">
+    @for (friend of filteredFriends(); track friend.id) {
+      <article class="friend-card">
+        <div class="friend-avatar-wrap">
+          <span class="friend-avatar" aria-hidden="true">{{ friend.initials }}</span>
+          @if (friend.online) {
+            <span class="status-dot" title="En ligne"></span>
+          }
+        </div>
+
+        <div class="friend-info">
+          <h2>{{ friend.name }}</h2>
+          <p>{{ friend.role }}</p>
+          <span class="friend-city">{{ friend.city }}</span>
+        </div>
+
+        <button
+          type="button"
+          class="friend-action"
+          [class.remove]="friend.isFriend"
+          (click)="toggleFriend(friend.id)">
+          {{ friend.isFriend ? 'Retirer' : 'Ajouter' }}
+        </button>
+      </article>
+    } @empty {
+      <div class="empty-state">
+        <h2>Aucun ami trouvé</h2>
+        <p>Modifiez votre recherche ou choisissez un autre filtre.</p>
+      </div>
+    }
+  </section>
+</main>

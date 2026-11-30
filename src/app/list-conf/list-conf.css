@@ -24,16 +24,18 @@
 }
 
 .conference-container {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(430px, 1fr));
   gap: 24px;
-  justify-content: center;
+  align-items: stretch;
 }
 
 .conference-card {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  min-width: 0;
   border: 1px solid #e2e8f0;
   border-radius: 16px;
-  width: 320px;
   overflow: hidden;
   box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
   background: #fff;
@@ -44,11 +46,23 @@
   transform: translateY(-4px);
 }
 
+.conference-image-link {
+  display: block;
+  min-height: 100%;
+}
+
 .conf-img {
   width: 100%;
-  height: 180px;
+  height: 100%;
+  min-height: 300px;
   object-fit: cover;
   display: block;
+  transition: transform 0.25s ease;
+}
+
+.conference-image-link:hover .conf-img,
+.conference-image-link:focus-visible .conf-img {
+  transform: scale(1.04);
 }
 
 .conf-details {
@@ -139,10 +153,38 @@
   color: #1d4ed8;
 }
 
+.conference-title-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.conference-title-link:hover,
+.conference-title-link:focus-visible {
+  color: #2563eb;
+  text-decoration: underline;
+}
+
 .no-result {
   text-align: center;
   margin-top: 24px;
   color: #475569;
   font-size: 1rem;
   font-weight: 600;
+}
+
+@media (max-width: 920px) {
+  .conference-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .conference-card {
+    grid-template-columns: 1fr;
+  }
+
+  .conf-img {
+    height: 180px;
+    min-height: 180px;
+  }
 }

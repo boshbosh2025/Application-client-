@@ -1,5 +1,5 @@
 <main class="detail-page">
-  @if (conference) {
+  @if (conference(); as conference) {
     <article class="detail-card">
       <img
         [src]="conference.picture"
@@ -19,15 +19,51 @@
           </div>
           <div>
             <dt>Places disponibles</dt>
-            <dd [class.full]="getAvailablePlaces() === 0">
-              {{ getAvailablePlaces() }} / {{ conference.nbrMax }}
+            <dd [class.full]="getAvailablePlaces(conference) === 0">
+              {{ getAvailablePlaces(conference) }} / {{ conference.nbrMax }}
             </dd>
           </div>
           <div>
             <dt>Réservations</dt>
-            <dd>{{ conference.nbrReservation }}</dd>
+            <dd>
+              <button
+                type="button"
+                class="reservation-toggle"
+                [attr.aria-expanded]="reservationsVisible()"
+                (click)="toggleReservations()">
+                {{ conference.nbrReservation }} participant(s)
+                <span aria-hidden="true">{{ reservationsVisible() ? '▲' : '▼' }}</span>
+              </button>
+            </dd>
           </div>
         </dl>
+
+        @if (reservationsVisible()) {
+          <section class="participants-panel" aria-labelledby="participants-title">
+            <div class="participants-header">
+              <h2 id="participants-title">Étudiants participants</h2>
+              <span>{{ getParticipants(conference).length }} inscrit(s)</span>
+            </div>
+
+            @if (getParticipants(conference).length > 0) {
+              <ul class="participants-list">
+                @for (participant of getParticipants(conference); track participant.id) {
+                  <li class="participant-item">
+                    <span class="participant-avatar" aria-hidden="true">
+                      {{ participant.initials }}
+                    </span>
+                    <div>
+                      <strong>{{ participant.name }}</strong>
+                      <small>{{ participant.field }}</small>
+                    </div>
+                  </li>
+                }
+              </ul>
+            } @else {
+              <p class="no-participants">Aucune réservation pour cette conférence.</p>
+            }
+          </section>
+        }
 
         <a routerLink="/list-conferences" class="back-link">
           Retour aux conférences
