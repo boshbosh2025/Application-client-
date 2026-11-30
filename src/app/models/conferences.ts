@@ -1,4 +1,7 @@
-class conference {
+//DTO response backendside
+//structure abstrecte
+
+class Conference {
 title:String;
 description:String;
 date:Date;

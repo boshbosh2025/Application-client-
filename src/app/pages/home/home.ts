@@ -21,11 +21,11 @@ export interface Conference {
 })
 export class Home {
   user = {
-    nom: 'Ahmed',
-    email: 'ahmed@email.com'
+    nom: 'bachar',
+    email: 'medbachar@email.com'
   };
 
-  amis = ['Sami', 'Sarra', 'Amine'];
+  amis = ['bachar', 'boshra', 'zayneb'];
 
   notificationsCount = 2;
   showNotifications = false;

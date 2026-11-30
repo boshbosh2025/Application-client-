@@ -1,3 +1,19 @@
-<nav style="background: #333; color: white; padding: 10px;">
-  <h2>Ma Conférence 2026</h2>
+<nav class="custom-navbar">
+  <!-- Le logo à gauche -->
+  <div class="logo">
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">MyWebsite</a>
+  </div>
+
+  <!-- Les liens au centre -->
+  <ul class="nav-links">
+    <li><a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a></li>
+    <li><a routerLink="/list-conferences" routerLinkActive="active">List Conferences</a></li>
+    <li><a routerLink="/users" routerLinkActive="active">Users</a></li>
+    <li><a routerLink="/list-amis" routerLinkActive="active">List Amis</a></li>
+  </ul>
+
+  <!-- Le bouton Login à droite -->
+  <div class="nav-actions">
+    <a routerLink="/login" class="login-btn">Login</a>
+  </div>
 </nav>
