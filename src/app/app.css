@@ -1,5 +1,6 @@
-h1 {
-  color: red !important;
-  font-size: 50px !important;
-  background-color: rgb(0, 183, 255) !important;
+:host {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #f8fafc;
 }

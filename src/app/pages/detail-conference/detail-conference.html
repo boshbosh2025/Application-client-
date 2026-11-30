@@ -1,0 +1,46 @@
+<main class="detail-page">
+  @if (conference) {
+    <article class="detail-card">
+      <img
+        [src]="conference.picture"
+        [alt]="conference.title"
+        class="detail-image"
+      />
+
+      <div class="detail-content">
+        <p class="detail-label">DÉTAILS DE LA CONFÉRENCE</p>
+        <h1>{{ conference.title }}</h1>
+        <p class="detail-description">{{ conference.description }}</p>
+
+        <dl class="detail-info">
+          <div>
+            <dt>Date</dt>
+            <dd>{{ conference.date }}</dd>
+          </div>
+          <div>
+            <dt>Places disponibles</dt>
+            <dd [class.full]="getAvailablePlaces() === 0">
+              {{ getAvailablePlaces() }} / {{ conference.nbrMax }}
+            </dd>
+          </div>
+          <div>
+            <dt>Réservations</dt>
+            <dd>{{ conference.nbrReservation }}</dd>
+          </div>
+        </dl>
+
+        <a routerLink="/list-conferences" class="back-link">
+          Retour aux conférences
+        </a>
+      </div>
+    </article>
+  } @else {
+    <section class="not-found-detail" aria-labelledby="detail-not-found-title">
+      <h1 id="detail-not-found-title">Conférence introuvable</h1>
+      <p>Aucune conférence ne correspond à cet identifiant.</p>
+      <a routerLink="/list-conferences" class="back-link">
+        Retour aux conférences
+      </a>
+    </section>
+  }
+</main>

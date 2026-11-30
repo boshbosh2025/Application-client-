@@ -10,30 +10,30 @@
   </div>
 
   <div class="conference-container">
-    @for (conf of filteredConferences; track conf.title) {
-      <div class="conference-card">
-        <img [src]="conf.picture" [alt]="conf.title" class="conf-img" />
+    @for (conference of filteredConferences; track conference.id) {
+      <article class="conference-card">
+        <img [src]="conference.picture" [alt]="conference.title" class="conf-img" />
 
         <div class="conf-details">
-          <h3>{{ conf.title }}</h3>
+          <h3>{{ conference.title }}</h3>
 
           <div class="detail-item">
-            <span class="label">Date</span>
-            <span>{{ conf.date }}</span>
+            <span class="label">Description</span>
+            <span>{{ conference.description }}</span>
           </div>
 
           <div class="detail-item">
-            <span class="label">Adresse</span>
-            <span>{{ conf.adress }}</span>
+            <span class="label">Date</span>
+            <span>{{ conference.date }}</span>
           </div>
 
           <div class="availability-block">
             <div class="availability">
-              <span class="label">Available_Places</span>
+              <span class="label">Places disponibles</span>
 
-              @if (conf.available_Places > 0) {
+              @if (getAvailablePlaces(conference) > 0) {
                 <span class="badge-dispo">
-                  {{ conf.available_Places }} places
+                  {{ getAvailablePlaces(conference) }} places
                 </span>
               } @else {
                 <span class="badge-complet">Complet</span>
@@ -43,13 +43,19 @@
             <button
               type="button"
               class="participate-btn"
-              [disabled]="conf.available_Places === 0"
-              (click)="participate(conf)">
-              {{ conf.available_Places === 0 ? 'Complet' : 'Participate' }}
+              [disabled]="getAvailablePlaces(conference) === 0"
+              (click)="participate(conference)">
+              {{ getAvailablePlaces(conference) === 0 ? 'Complet' : 'Participer' }}
             </button>
+
+            <a
+              [routerLink]="['/detail', conference.id]"
+              class="detail-link">
+              Voir les détails
+            </a>
           </div>
         </div>
-      </div>
+      </article>
     }
   </div>
 

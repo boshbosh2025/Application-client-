@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 
 import { ListConf } from './list-conf';
 
@@ -9,6 +10,7 @@ describe('ListConf', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [ListConf],
+      providers: [provideRouter([])],
     }).compileComponents();
 
     fixture = TestBed.createComponent(ListConf);

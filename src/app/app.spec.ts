@@ -21,6 +21,6 @@ describe('App', () => {
     await fixture.whenStable();
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.textContent).toContain('MyWebsite');
+    expect(compiled.textContent).toContain('EducateBosh');
   });
 });

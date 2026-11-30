@@ -1,11 +1,30 @@
 //DTO response backendside
 //structure abstrecte
 
-class Conference {
-title:String;
-description:String;
-date:Date;
-nbrMax:Number;
-nbrReservation:Number;
-picture:string;
+export class Conference {
+  id: number;
+  title: string;
+  description: string;
+  date: string;
+  nbrMax: number;
+  nbrReservation: number;
+  picture: string;
+
+  constructor(
+    id: number,
+    title: string,
+    description: string,
+    date: string,
+    nbrMax: number,
+    nbrReservation: number,
+    picture: string,
+  ) {
+    this.id = id;
+    this.title = title;
+    this.description = description;
+    this.date = date;
+    this.nbrMax = nbrMax;
+    this.nbrReservation = nbrReservation;
+    this.picture = picture;
+  }
 }

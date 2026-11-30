@@ -1,4 +1,39 @@
-<div style="padding: 20px;">
-  <h3>Nos Intervenants</h3>
-  <p>Dr. Ameni - Experte Angular</p>
-</div>
+<main class="users-page">
+  <header class="users-header">
+    <p class="eyebrow">COMMUNAUTÉ</p>
+    <h1>Profils utilisateurs</h1>
+    <p>Sélectionnez un utilisateur pour afficher son profil.</p>
+  </header>
+
+  <div class="users-layout">
+    <section class="users-list" aria-label="Liste des utilisateurs">
+      @for (user of users; track user.id) {
+        <button
+          type="button"
+          class="user-item"
+          [class.selected]="selectedUser.id === user.id"
+          (click)="selectUser(user)">
+          <span class="avatar avatar-small" aria-hidden="true">{{ user.initials }}</span>
+          <span class="user-summary">
+            <strong>{{ user.name }}</strong>
+            <small>{{ user.role }}</small>
+          </span>
+        </button>
+      }
+    </section>
+
+    <section class="profile-card" aria-labelledby="profile-name">
+      <span class="avatar avatar-large" aria-hidden="true">{{ selectedUser.initials }}</span>
+      <div>
+        <p class="profile-label">PROFIL UTILISATEUR</p>
+        <h2 id="profile-name">{{ selectedUser.name }}</h2>
+        <p class="profile-role">{{ selectedUser.role }}</p>
+        <p class="profile-email">
+          <strong>Email :</strong>
+          <a [href]="'mailto:' + selectedUser.email">{{ selectedUser.email }}</a>
+        </p>
+        <p class="profile-bio">{{ selectedUser.bio }}</p>
+      </div>
+    </section>
+  </div>
+</main>

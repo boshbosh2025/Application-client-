@@ -1,0 +1,138 @@
+.users-page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 48px 24px 64px;
+}
+
+.users-header {
+  margin-bottom: 32px;
+}
+
+.users-header h1 {
+  margin: 4px 0 8px;
+  color: #1e293b;
+  font-size: clamp(28px, 5vw, 42px);
+}
+
+.users-header p,
+.profile-bio {
+  color: #64748b;
+}
+
+.eyebrow,
+.profile-label {
+  color: #2563eb;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.users-layout {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 24px;
+}
+
+.users-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.user-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: white;
+  color: #1e293b;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.user-item:hover,
+.user-item:focus-visible {
+  border-color: #3b82f6;
+  box-shadow: 0 8px 20px rgba(59, 130, 246, 0.12);
+  transform: translateY(-1px);
+}
+
+.user-item.selected {
+  border-color: #3b82f6;
+  background: #eff6ff;
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: #2563eb;
+  color: white;
+  font-weight: 800;
+}
+
+.avatar-small {
+  width: 48px;
+  height: 48px;
+}
+
+.avatar-large {
+  width: 112px;
+  height: 112px;
+  font-size: 32px;
+}
+
+.user-summary {
+  display: flex;
+  flex-direction: column;
+}
+
+.user-summary small {
+  margin-top: 4px;
+  color: #64748b;
+}
+
+.profile-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 28px;
+  min-height: 280px;
+  padding: 36px;
+  border-radius: 16px;
+  background: white;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.1);
+}
+
+.profile-card h2 {
+  margin: 6px 0;
+  color: #1e293b;
+}
+
+.profile-role {
+  color: #2563eb;
+  font-weight: 700;
+}
+
+.profile-email a {
+  color: #2563eb;
+}
+
+.profile-bio {
+  max-width: 600px;
+  line-height: 1.7;
+}
+
+@media (max-width: 760px) {
+  .users-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-card {
+    flex-direction: column;
+  }
+}

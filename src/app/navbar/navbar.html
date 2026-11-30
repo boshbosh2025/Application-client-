@@ -1,19 +1,30 @@
-<nav class="custom-navbar">
-  <!-- Le logo à gauche -->
-  <div class="logo">
-    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">MyWebsite</a>
-  </div>
+<nav class="navbar" aria-label="Navigation principale">
+  <a
+    class="brand"
+    routerLink="/"
+    routerLinkActive="active"
+    [routerLinkActiveOptions]="{ exact: true }"
+    aria-label="EducateBosh - Accueil">
+    <span class="brand-mark" aria-hidden="true">E</span>
+    <span>Educate<span>Bosh</span></span>
+  </a>
 
-  <!-- Les liens au centre -->
   <ul class="nav-links">
-    <li><a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a></li>
-    <li><a routerLink="/list-conferences" routerLinkActive="active">List Conferences</a></li>
-    <li><a routerLink="/users" routerLinkActive="active">Users</a></li>
-    <li><a routerLink="/list-amis" routerLinkActive="active">List Amis</a></li>
+    <li>
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
+    </li>
+    <li>
+      <a routerLink="/list-conferences" routerLinkActive="active">List Conferences</a>
+    </li>
+    <li>
+      <a routerLink="/users" routerLinkActive="active">Users</a>
+    </li>
+    <li>
+      <a routerLink="/list-amis" routerLinkActive="active">List Amis</a>
+    </li>
   </ul>
 
-  <!-- Le bouton Login à droite -->
-  <div class="nav-actions">
-    <a routerLink="/login" class="login-btn">Login</a>
-  </div>
+  <a routerLink="/login" class="login-button" routerLinkActive="active">
+    Login
+  </a>
 </nav>
