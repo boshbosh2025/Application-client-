@@ -6,6 +6,7 @@ import { NotFound } from './pages/not-found/not-found';
 import { Speakers } from './speakers/speakers';
 import { Search } from './search/search';
 import { DetailConference } from './pages/detail-conference/detail-conference';
+import { Organizers } from './models/organizer';
 
 export const routes: Routes = [
   { path: '', component: Home },
@@ -14,5 +15,6 @@ export const routes: Routes = [
   { path: 'users', component: Speakers },
   { path: 'list-amis', component: Search },
   { path: 'login', component: Login },
+  { path: 'organizers', component: Organizers },
   { path: '**', component: NotFound },
 ];

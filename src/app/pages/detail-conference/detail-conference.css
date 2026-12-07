@@ -210,6 +210,50 @@
   color: #64748b;
 }
 
+.detail-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.reserve-button,
+.cancel-button {
+  min-height: 44px;
+  padding: 10px 14px;
+  border-radius: 9px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.reserve-button {
+  border: 0;
+  background: #2563eb;
+  color: #fff;
+}
+
+.reserve-button:hover:not(:disabled) {
+  background: #1d4ed8;
+}
+
+.cancel-button {
+  border: 1px solid #fca5a5;
+  background: #fff;
+  color: #dc2626;
+}
+
+.cancel-button:hover:not(:disabled) {
+  background: #fef2f2;
+}
+
+.reserve-button:disabled,
+.cancel-button:disabled {
+  border-color: #cbd5e1;
+  background: #e2e8f0;
+  color: #94a3b8;
+  cursor: not-allowed;
+}
+
 @media (max-width: 720px) {
   .detail-card {
     grid-template-columns: 1fr;
@@ -221,6 +265,10 @@
   }
 
   .participants-list {
+    grid-template-columns: 1fr;
+  }
+
+  .detail-actions {
     grid-template-columns: 1fr;
   }
 }

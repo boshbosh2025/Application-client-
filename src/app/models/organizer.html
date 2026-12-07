@@ -1,0 +1,89 @@
+<main class="organizers-page">
+  <header class="page-header">
+    <div>
+      <span class="eyebrow">COMMUNAUTÉ ACADÉMIQUE</span>
+      <h1>Organisateurs</h1>
+      <p>Gérez les intervenants associés aux conférences éducatives.</p>
+    </div>
+
+    <div class="organizer-stat" aria-label="Nombre total d'organisateurs">
+      <strong>{{ listOrganizers.length }}</strong>
+      <span>Organisateurs</span>
+    </div>
+  </header>
+
+  <section class="organizer-panel" aria-labelledby="organizer-list-heading">
+    <div class="panel-toolbar">
+      <div>
+        <h2 id="organizer-list-heading">Liste des organisateurs</h2>
+        <p>{{ filteredOrganizers.length }} résultat(s)</p>
+      </div>
+
+      <label class="search-field">
+        <span aria-hidden="true">⌕</span>
+        <input
+          type="search"
+          [value]="searchTerm"
+          (input)="updateSearch($event)"
+          placeholder="Rechercher un nom ou une université"
+          aria-label="Rechercher un organisateur"
+        />
+      </label>
+    </div>
+
+    <div class="table-wrapper">
+      <table class="organizer-table">
+        <thead>
+          <tr>
+            <th>Organisateur</th>
+            <th>Email</th>
+            <th>Université</th>
+            <th>Identifiant</th>
+            <th><span class="visually-hidden">Actions</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (organizer of filteredOrganizers; track organizer.id) {
+            <tr>
+              <td>
+                <div class="organizer-profile">
+                  <span class="organizer-avatar" aria-hidden="true">
+                    {{ getInitials(organizer.name) }}
+                  </span>
+                  <strong>{{ organizer.name }}</strong>
+                </div>
+              </td>
+              <td>
+                <a class="email-link" [href]="'mailto:' + organizer.email">
+                  {{ organizer.email }}
+                </a>
+              </td>
+              <td>
+                <span class="university-badge">{{ organizer.university }}</span>
+              </td>
+              <td><span class="organizer-id">#{{ organizer.id }}</span></td>
+              <td class="action-cell">
+                <button
+                  type="button"
+                  class="delete-button"
+                  (click)="deleteOrganizer(organizer.id, organizer.name)">
+                  Supprimer
+                </button>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="5">
+                <div class="empty-state">
+                  <span aria-hidden="true">◎</span>
+                  <strong>Aucun organisateur trouvé</strong>
+                  <p>Essayez une autre recherche ou ajoutez un nouvel organisateur.</p>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>

@@ -65,6 +65,24 @@
           </section>
         }
 
+        <div class="detail-actions">
+          <button
+            type="button"
+            class="reserve-button"
+            [disabled]="getAvailablePlaces(conference) === 0"
+            (click)="reserve(conference)">
+            {{ getAvailablePlaces(conference) === 0 ? 'Conférence complète' : 'Participer' }}
+          </button>
+
+          <button
+            type="button"
+            class="cancel-button"
+            [disabled]="conference.nbrReservation === 0"
+            (click)="cancelReservation(conference)">
+            Annuler ma réservation
+          </button>
+        </div>
+
         <a routerLink="/list-conferences" class="back-link">
           Retour aux conférences
         </a>

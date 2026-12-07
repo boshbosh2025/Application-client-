@@ -1,20 +1,45 @@
 .login-container {
-  min-height: 60vh;
+  min-height: calc(100vh - 150px);
   display: grid;
   place-items: center;
-  padding: 40px 20px;
+  padding: 48px 20px;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(37, 99, 235, 0.10), transparent 24rem),
+    #f7f9fc;
 }
 
 .login-card {
-  width: min(400px, 100%);
-  padding: 32px;
-  border-radius: 12px;
-  background: white;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  width: min(420px, 100%);
+  padding: 36px;
+  border: 1px solid #e5edf7;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 18px 44px rgba(15, 23, 42, 0.11);
+}
+
+.login-icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 14px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #2563eb, #7c3aed);
+  color: #fff;
+  font-weight: 900;
+  box-shadow: 0 10px 22px rgba(37, 99, 235, 0.22);
 }
 
 .login-card h1 {
-  margin-top: 0;
+  margin: 0;
+  color: #0f172a;
+  text-align: center;
+  font-size: 1.65rem;
+}
+
+.login-subtitle {
+  margin: 8px 0 24px;
+  color: #64748b;
   text-align: center;
 }
 
@@ -25,22 +50,57 @@
 }
 
 .login-card form {
-  gap: 12px;
+  gap: 10px;
+}
+
+.login-card label {
+  color: #334155;
+  font-size: 0.88rem;
+  font-weight: 800;
 }
 
 .login-card input {
-  padding: 10px;
-  border: 1px solid #cbd5e1;
-  border-radius: 6px;
+  margin-bottom: 4px;
+  padding: 12px 14px;
+  border: 1px solid #dbe3ef;
+  border-radius: 10px;
+  outline: none;
+}
+
+.login-card input:focus {
+  border-color: #60a5fa;
+  box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.14);
 }
 
 .login-card button {
   margin-top: 8px;
-  padding: 10px;
+  padding: 12px;
   border: 0;
-  border-radius: 6px;
-  background: #3b82f6;
-  color: white;
-  font-weight: bold;
+  border-radius: 10px;
+  background: #2563eb;
+  color: #fff;
+  font-weight: 800;
   cursor: pointer;
+  box-shadow: 0 10px 20px rgba(37, 99, 235, 0.18);
+}
+
+.login-card button:hover {
+  background: #1d4ed8;
+}
+
+.login-message {
+  margin: 2px 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 0.86rem;
+}
+
+.login-message.error {
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+.login-message.success {
+  background: #ecfdf5;
+  color: #15803d;
 }

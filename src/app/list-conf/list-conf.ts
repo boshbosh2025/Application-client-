@@ -15,7 +15,10 @@ export class ListConf {
   private conferenceService = inject(ConferenceService);
 
   searchTerm = '';
-  conferences: Conference[] = this.conferenceService.list;
+
+  get conferences(): Conference[] {
+    return this.conferenceService.list();
+  }
 
   get filteredConferences(): Conference[] {
     const term = this.searchTerm.trim().toLowerCase();
@@ -37,7 +40,23 @@ export class ListConf {
 
   participate(conference: Conference): void {
     if (conference.nbrReservation < conference.nbrMax) {
-      conference.nbrReservation++;
+      this.conferenceService.reserve(conference.id);
     }
+  }
+
+  getConferenceImage(conference: Conference): string {
+    const imageById: Record<number, string> = {
+      1: '/images/conferences/c1.svg',
+      2: '/images/conferences/c2.svg',
+      3: '/images/conferences/c3.svg',
+      4: '/images/conferences/c4.svg',
+    };
+
+    return imageById[conference.id] ?? '/angular.svg';
+  }
+
+  handleImageError(event: Event): void {
+    const image = event.target as HTMLImageElement;
+    image.src = '/angular.svg';
   }
 }

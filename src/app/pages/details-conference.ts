@@ -39,7 +39,7 @@ export class DetailsConference {
   ];
 
   getById(id: number): Conference | undefined {
-    return this.conferenceService.list.find((conference) => conference.id === id);
+    return this.conferenceService.list().find((conference) => conference.id === id);
   }
 
   getAvailablePlaces(conference: Conference): number {

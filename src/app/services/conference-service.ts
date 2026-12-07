@@ -1,55 +1,75 @@
-import { Injectable } from '@angular/core';
+import { inject, Injectable, signal } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
 import { Conference } from '../models/conferences';
 
 @Injectable({
   providedIn: 'root',
 })
 export class ConferenceService {
-  list: Conference[] = [
-    new Conference(
-      1,
-      'Conférence Angular',
-      'Développement moderne d’applications web avec Angular et TypeScript.',
-      '12-06-2026',
-      20,
-      19,
-      '/angular.svg',
-    ),
-    new Conference(
-      2,
-      'Conférence Spring Boot',
-      'Création d’API REST, sécurité et persistance avec Spring Boot.',
-      '18-06-2026',
-      25,
-      16,
-      'https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=900&q=80',
-    ),
-    new Conference(
-      3,
-      'Conférence Power BI',
-      'Analyse de données, tableaux de bord interactifs et visualisation avec Power BI.',
-      '25-06-2026',
-      30,
-      21,
-      'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=80',
-    ),
-    new Conference(
-      4,
-      'Conférence Design UI/UX',
-      'Conception d’interfaces modernes, ergonomiques et accessibles.',
-      '02-07-2026',
-      18,
-      12,
-      'https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=900&q=80',
-    ),
-    new Conference(
-      5,
-      'Conférence RxJS',
-      'Programmation réactive, observables et gestion des flux avec RxJS.',
-      '08-07-2026',
-      22,
-      14,
-      'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=900&q=80',
-    ),
-  ];
+  private readonly http = inject(HttpClient);
+  private readonly apiUrl = 'http://localhost:8081/api/conferences';
+
+  readonly list = signal<Conference[]>([]);
+
+  constructor() {
+    this.loadAll();
+  }
+
+  loadAll(title?: string): void {
+    this.http
+      .get<Conference[]>(this.apiUrl, title ? { params: { title } } : {})
+      .subscribe({
+        next: (conferences) => this.list.set(conferences),
+        error: () => this.list.set([]),
+      });
+  }
+
+  getById(id: number) {
+    return this.http.get<Conference>(`${this.apiUrl}/${id}`);
+  }
+
+  create(conference: Partial<Conference>): ReturnType<HttpClient['post']> {
+    return this.http.post<Conference>(this.apiUrl, conference);
+  }
+
+  update(id: number, conference: Partial<Conference>) {
+    return this.http.put<Conference>(`${this.apiUrl}/${id}`, conference);
+  }
+
+  delete(id: number) {
+    return this.http.delete<void>(`${this.apiUrl}/${id}`);
+  }
+
+  addOrganizer(conferenceId: number, organizerId: number) {
+    return this.http.put<Conference>(
+      `${this.apiUrl}/${conferenceId}/organizers/${organizerId}`,
+      {},
+    );
+  }
+
+  removeOrganizer(conferenceId: number, organizerId: number) {
+    return this.http.delete<Conference>(
+      `${this.apiUrl}/${conferenceId}/organizers/${organizerId}`,
+    );
+  }
+
+  reserve(id: number): void {
+    this.http.post<Conference>(`${this.apiUrl}/${id}/reservations`, {}).subscribe((conference) => {
+      this.replaceInList(conference);
+    });
+  }
+
+  cancelReservation(id: number): void {
+    this.http.delete<Conference>(`${this.apiUrl}/${id}/reservations`).subscribe((conference) => {
+      this.replaceInList(conference);
+    });
+  }
+
+  private replaceInList(updated: Conference): void {
+    this.list.update((conferences) =>
+      conferences.map((conference) =>
+        conference.id === updated.id ? updated : conference,
+      ),
+    );
+  }
 }

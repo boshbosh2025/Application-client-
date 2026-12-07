@@ -16,7 +16,12 @@
           [routerLink]="['/detail', conference.id]"
           class="conference-image-link"
           [attr.aria-label]="'Afficher les détails de ' + conference.title">
-          <img [src]="conference.picture" [alt]="conference.title" class="conf-img" />
+          <img
+            [src]="getConferenceImage(conference)"
+            [alt]="conference.title"
+            class="conf-img"
+            (error)="handleImageError($event)"
+          />
         </a>
 
         <div class="conf-details">
